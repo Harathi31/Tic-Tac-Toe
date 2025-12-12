@@ -1,0 +1,27 @@
+{% extends "game/base.html" %}
+{% block content %}
+<div style="text-align:center; margin-top: 20px;">
+    <button id="newGameBtn" class="btn">Start New Game</button>
+
+    <h3 style="margin-top:20px;">Recent Games</h3>
+    <ul>
+    {% for g in recent %}
+        <li>
+            <a href="{% url 'game_view' g.id %}">
+                Game #{{ g.id }} - {{ g.updated_at }}
+            </a>
+        </li>
+    {% empty %}
+        <li>No games yet.</li>
+    {% endfor %}
+    </ul>
+</div>
+
+<script>
+document.getElementById("newGameBtn").onclick = async function() {
+    let res = await fetch("/api/create/");
+    let data = await res.json();
+    window.location.href = "/game/" + data.game_id + "/";
+}
+</script>
+{% endblock %}

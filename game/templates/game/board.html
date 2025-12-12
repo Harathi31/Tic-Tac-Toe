@@ -1,0 +1,31 @@
+{% extends "game/base.html" %}
+{% load static %}
+
+
+{% block content %}
+
+<div id="status" style="text-align:center; font-size:20px;">
+    {% if game.winner %}
+        {% if game.winner == 'D' %} Draw! {% else %}
+            Winner: {{ game.winner }}
+        {% endif %}
+    {% else %}
+        Turn: <span id="turn">{{ game.current_turn }}</span>
+    {% endif %}
+</div>
+
+<div id="board" class="board" data-game-id="{{ game.id }}">
+    {% for cell in board %}
+        <div class="cell" data-index="{{ forloop.counter0 }}">
+            {% if cell != '-' %}
+                {{ cell }}
+            {% endif %}
+        </div>
+    {% endfor %}
+</div>
+
+<div class="controls">
+    <a href="{% url 'index' %}" class="btn">Home</a>
+</div>
+
+{% endblock %}
